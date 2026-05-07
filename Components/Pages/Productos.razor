@@ -1,0 +1,81 @@
+﻿@page "/productos"
+
+@using ControlProductosBlazor.Models
+@using ControlProductosBlazor.Services
+
+@inject JsonService jsonService
+
+<h3>Ingreso de Productos</h3>
+
+<br />
+
+<input placeholder="Código"
+       @bind="producto.Codigo" />
+
+<br />
+<br />
+
+<input placeholder="Nombre"
+       @bind="producto.Nombre" />
+
+<br />
+<br />
+
+<input placeholder="Descripción"
+       @bind="producto.Descripcion" />
+
+<br />
+<br />
+
+<input type="number"
+       placeholder="Precio Compra"
+       @bind="producto.PrecioCompra" />
+
+<br />
+<br />
+
+<input type="number"
+       placeholder="Precio Venta"
+       @bind="producto.PrecioVenta" />
+
+<br />
+<br />
+
+<button @onclick="Guardar">
+    Guardar Producto
+</button>
+
+<hr />
+
+<h3>Productos Guardados</h3>
+
+@foreach (var p in listaProductos)
+{
+    <p>
+        @p.Nombre - Q @p.PrecioVenta
+    </p>
+}
+
+@code {
+
+    Producto producto = new Producto();
+
+    List<Producto> listaProductos = new();
+
+    protected override void OnInitialized()
+    {
+        listaProductos = jsonService.Leer<Producto>("productos.json");
+    }
+
+    void Guardar()
+    {
+        listaProductos.Add(producto);
+
+        jsonService.Guardar(
+            "productos.json",
+            listaProductos
+        );
+
+        producto = new Producto();
+    }
+}
